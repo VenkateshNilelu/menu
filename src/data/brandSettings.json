@@ -1,0 +1,39 @@
+{
+  "restaurant_name": "THE FOOD JUNCTION",
+  "emblem_short": "TFJ",
+  "nav_emblem_short": "FJ",
+  "est_year": "EST. 2018",
+  "tagline": "Every Bite Tells a Story.",
+  "description": "Experience delicious flavours, freshly prepared meals and unforgettable dining.",
+  "phone": "+91 98204 51290",
+  "phone_href": "tel:+919820451290",
+  "whatsapp_url": "https://wa.me/919820451290?text=Hello%20The%20Food%20Junction",
+  "whatsapp_short_url": "https://wa.me/919820451290",
+  "instagram_url": "https://instagram.com/thefoodjunction.demo",
+  "maps_url": "https://maps.google.com/?q=14+Heritage+Spice+Lane+Bandra+West+Mumbai",
+  "reviews_url": "https://g.page/r/thefoodjunction-reviews-demo",
+  "address": "14, Heritage Spice Lane, Bandra West, Mumbai 400050",
+  "short_location": "14, Heritage Spice Lane, Bandra West, Mumbai",
+  "full_address": "14, Heritage Spice Lane, Off Pali Hill, Bandra West, Mumbai 400050",
+  "hours_summary": "Open 11:30 AM – 11:30 PM",
+  "hours_weekday": "11:30 AM – 11:30 PM",
+  "hours_weekend": "11:00 AM – 12:00 AM",
+  "parking_note": "Valet parking available at the main entrance. 5 minutes from Bandra Station West.",
+  "copyright": "© 2026 The Food Junction · Restaurant Menu Pro",
+  "hero": {
+    "badge": "Table QR Digital Menu",
+    "title": "DISCOVER OUR MENU",
+    "subtitle": "Freshly prepared. Beautifully served. Made with love.",
+    "cta": "Explore Menu",
+    "image": "/assets/hero/hero_indian_feast.jpg",
+    "image_alt": "Signature Indian feast at The Food Junction"
+  },
+  "offer_banner": {
+    "eyebrow": "Limited Time Table Offer",
+    "title": "FLAVOUR THAT SAVES!",
+    "subtitle": "Get 20% OFF on selected favourites across Starters & Biryanis.",
+    "cta": "View All Offers",
+    "image": "/assets/offers/offer_flavour_banner.jpg",
+    "image_alt": "Special 20% off Indian platter"
+  }
+}

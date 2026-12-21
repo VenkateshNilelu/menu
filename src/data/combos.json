@@ -1,0 +1,99 @@
+[
+  {
+    "combo_id": "c1",
+    "combo_name": "Couple Special Combo",
+    "description": "Intimate dinner for two featuring our signature tandoor starter, creamy curry, garlic naan, and dessert.",
+    "items": [
+      "Paneer Tikka (4 pcs)",
+      "Paneer Butter Masala (Full)",
+      "2 Garlic Naan",
+      "2 Gulab Jamun",
+      "2 Fresh Lime Sodas"
+    ],
+    "original_price": 890,
+    "price": 699,
+    "image": "/assets/dishes/veg/dish_paneer_butter_masala.jpg",
+    "available": true
+  },
+  {
+    "combo_id": "c2",
+    "combo_name": "Royal Family Feast",
+    "description": "Complete 4-person celebration spread with starters, two mains, biryani, assorted breads, and desserts.",
+    "items": [
+      "Chicken Tikka & Paneer Tikka",
+      "Butter Chicken & Dal Makhani",
+      "Chicken Biryani (Full)",
+      "4 Butter Naan",
+      "4 Gulab Jamun"
+    ],
+    "original_price": 1950,
+    "price": 1499,
+    "image": "/assets/hero/hero_indian_feast.jpg",
+    "available": true
+  },
+  {
+    "combo_id": "c3",
+    "combo_name": "Signature Veg Thali",
+    "description": "Wholesome traditional vegetarian platter served in hammered copper katoris.",
+    "items": [
+      "Paneer Butter Masala",
+      "Dal Makhani",
+      "Veg Kolhapuri",
+      "Jeera Rice",
+      "2 Tandoori Roti",
+      "Masala Chaas & Gulab Jamun"
+    ],
+    "original_price": 420,
+    "price": 329,
+    "image": "/assets/dishes/veg/dish_dal_makhani.jpg",
+    "available": true
+  },
+  {
+    "combo_id": "c4",
+    "combo_name": "Maharaja Non-Veg Thali",
+    "description": "Rich non-vegetarian royal platter curated for hearty appetites.",
+    "items": [
+      "Butter Chicken",
+      "Mutton Rogan Josh",
+      "Chicken Tikka (2 pcs)",
+      "2 Garlic Naan",
+      "Jeera Pulao",
+      "Gulab Jamun"
+    ],
+    "original_price": 540,
+    "price": 429,
+    "image": "/assets/dishes/nonveg/dish_butter_chicken.jpg",
+    "available": true
+  },
+  {
+    "combo_id": "c5",
+    "combo_name": "Hyderabadi Biryani Combo",
+    "description": "Aromatic dum biryani paired with smoky kebabs and refreshing buttermilk.",
+    "items": [
+      "Chicken Biryani (Full)",
+      "Chicken Seekh Kebab (2 pcs)",
+      "Burhani Raita",
+      "Masala Chaas"
+    ],
+    "original_price": 520,
+    "price": 399,
+    "image": "/assets/dishes/nonveg/dish_chicken_biryani.jpg",
+    "available": true
+  },
+  {
+    "combo_id": "c6",
+    "combo_name": "Executive Lunch Special",
+    "description": "Quick, satisfying weekday lunch served between 12:00 PM and 3:30 PM.",
+    "items": [
+      "Choice of 1 Curry (Paneer or Chicken)",
+      "Dal Fry",
+      "Steamed Basmati Rice",
+      "2 Butter Roti",
+      "Fresh Lime Soda"
+    ],
+    "original_price": 360,
+    "price": 269,
+    "image": "/assets/dishes/veg/dish_veg_biryani.jpg",
+    "available": true
+  }
+]

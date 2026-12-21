@@ -1,0 +1,50 @@
+[
+  {
+    "image_id": "g1",
+    "category": "Ambience",
+    "title": "Main Dining Room & Velvet Booths",
+    "image_url": "/assets/gallery/ambience_dining.jpg"
+  },
+  {
+    "image_id": "g2",
+    "category": "Kitchen",
+    "title": "Chef Plating Signature Curries",
+    "image_url": "/assets/gallery/ambience_kitchen.jpg"
+  },
+  {
+    "image_id": "g3",
+    "category": "Dishes",
+    "title": "Royal Indian Table Spread",
+    "image_url": "/assets/hero/hero_indian_feast.jpg"
+  },
+  {
+    "image_id": "g4",
+    "category": "Dishes",
+    "title": "Charred Paneer Tikka Skewers",
+    "image_url": "/assets/dishes/veg/dish_paneer_tikka.jpg"
+  },
+  {
+    "image_id": "g5",
+    "category": "Dishes",
+    "title": "Hyderabadi Dum Biryani",
+    "image_url": "/assets/dishes/nonveg/dish_chicken_biryani.jpg"
+  },
+  {
+    "image_id": "g6",
+    "category": "Dishes",
+    "title": "Velvety Butter Chicken",
+    "image_url": "/assets/dishes/nonveg/dish_butter_chicken.jpg"
+  },
+  {
+    "image_id": "g7",
+    "category": "Dishes",
+    "title": "Blistered Tandoori Garlic Naan",
+    "image_url": "/assets/dishes/veg/dish_garlic_naan.jpg"
+  },
+  {
+    "image_id": "g8",
+    "category": "Dishes",
+    "title": "Saffron Pistachio Gulab Jamun",
+    "image_url": "/assets/dishes/veg/dish_gulab_jamun.jpg"
+  }
+]

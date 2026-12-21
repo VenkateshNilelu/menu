@@ -1,0 +1,199 @@
+{
+  "projectId": "18416390143723855144",
+  "assets": [
+    {
+      "stitchPath": "images/hero_indian_feast.jpg",
+      "localPath": "/assets/hero/hero_indian_feast.jpg",
+      "bytes": 945965
+    },
+    {
+      "stitchPath": "images/offer_flavour_banner.jpg",
+      "localPath": "/assets/offers/offer_flavour_banner.jpg",
+      "bytes": 694147
+    },
+    {
+      "stitchPath": "images/ambience_dining.jpg",
+      "localPath": "/assets/gallery/ambience_dining.jpg",
+      "bytes": 872055
+    },
+    {
+      "stitchPath": "images/ambience_kitchen.jpg",
+      "localPath": "/assets/gallery/ambience_kitchen.jpg",
+      "bytes": 827253
+    },
+    {
+      "stitchPath": "images/dish_paneer_tikka.jpg",
+      "localPath": "/assets/dishes/veg/dish_paneer_tikka.jpg",
+      "bytes": 780992
+    },
+    {
+      "stitchPath": "images/dish_crispy_corn.jpg",
+      "localPath": "/assets/dishes/veg/dish_crispy_corn.jpg",
+      "bytes": 779016
+    },
+    {
+      "stitchPath": "images/dish_veg_manchurian.jpg",
+      "localPath": "/assets/dishes/veg/dish_veg_manchurian.jpg",
+      "bytes": 795002
+    },
+    {
+      "stitchPath": "images/dish_hara_bhara_kebab.jpg",
+      "localPath": "/assets/dishes/veg/dish_hara_bhara_kebab.jpg",
+      "bytes": 843938
+    },
+    {
+      "stitchPath": "images/dish_paneer_butter_masala.jpg",
+      "localPath": "/assets/dishes/veg/dish_paneer_butter_masala.jpg",
+      "bytes": 829996
+    },
+    {
+      "stitchPath": "images/dish_dal_makhani.jpg",
+      "localPath": "/assets/dishes/veg/dish_dal_makhani.jpg",
+      "bytes": 790809
+    },
+    {
+      "stitchPath": "images/dish_veg_biryani.jpg",
+      "localPath": "/assets/dishes/veg/dish_veg_biryani.jpg",
+      "bytes": 836343
+    },
+    {
+      "stitchPath": "images/dish_garlic_naan.jpg",
+      "localPath": "/assets/dishes/veg/dish_garlic_naan.jpg",
+      "bytes": 763731
+    },
+    {
+      "stitchPath": "images/dish_cold_coffee.jpg",
+      "localPath": "/assets/dishes/veg/dish_cold_coffee.jpg",
+      "bytes": 718813
+    },
+    {
+      "stitchPath": "images/dish_mango_shake.jpg",
+      "localPath": "/assets/dishes/veg/dish_mango_shake.jpg",
+      "bytes": 716193
+    },
+    {
+      "stitchPath": "images/dish_gulab_jamun.jpg",
+      "localPath": "/assets/dishes/veg/dish_gulab_jamun.jpg",
+      "bytes": 769976
+    },
+    {
+      "stitchPath": "images/dish_chicken_tikka.jpg",
+      "localPath": "/assets/dishes/nonveg/dish_chicken_tikka.jpg",
+      "bytes": 777259
+    },
+    {
+      "stitchPath": "images/dish_chicken_lollipop.jpg",
+      "localPath": "/assets/dishes/nonveg/dish_chicken_lollipop.jpg",
+      "bytes": 773760
+    },
+    {
+      "stitchPath": "images/dish_butter_chicken.jpg",
+      "localPath": "/assets/dishes/nonveg/dish_butter_chicken.jpg",
+      "bytes": 775203
+    },
+    {
+      "stitchPath": "images/dish_mutton_rogan_josh.jpg",
+      "localPath": "/assets/dishes/nonveg/dish_mutton_rogan_josh.jpg",
+      "bytes": 849956
+    },
+    {
+      "stitchPath": "images/dish_chicken_biryani.jpg",
+      "localPath": "/assets/dishes/nonveg/dish_chicken_biryani.jpg",
+      "bytes": 848344
+    }
+  ],
+  "fonts": [
+    {
+      "localPath": "/assets/fonts/fonts.css",
+      "bytes": 9832
+    },
+    {
+      "localPath": "/assets/fonts/material-symbols_22.woff2",
+      "bytes": 1147036
+    },
+    {
+      "localPath": "/assets/fonts/playfair_1.woff2",
+      "bytes": 30868
+    },
+    {
+      "localPath": "/assets/fonts/playfair_2.woff2",
+      "bytes": 58708
+    },
+    {
+      "localPath": "/assets/fonts/playfair_3.woff2",
+      "bytes": 11740
+    },
+    {
+      "localPath": "/assets/fonts/playfair_4.woff2",
+      "bytes": 8680
+    },
+    {
+      "localPath": "/assets/fonts/playfair_5.woff2",
+      "bytes": 55888
+    },
+    {
+      "localPath": "/assets/fonts/poppins_10.woff2",
+      "bytes": 5484
+    },
+    {
+      "localPath": "/assets/fonts/poppins_11.woff2",
+      "bytes": 7748
+    },
+    {
+      "localPath": "/assets/fonts/poppins_12.woff2",
+      "bytes": 39660
+    },
+    {
+      "localPath": "/assets/fonts/poppins_13.woff2",
+      "bytes": 7884
+    },
+    {
+      "localPath": "/assets/fonts/poppins_14.woff2",
+      "bytes": 5644
+    },
+    {
+      "localPath": "/assets/fonts/poppins_6.woff2",
+      "bytes": 39292
+    },
+    {
+      "localPath": "/assets/fonts/poppins_7.woff2",
+      "bytes": 5524
+    },
+    {
+      "localPath": "/assets/fonts/poppins_8.woff2",
+      "bytes": 8000
+    },
+    {
+      "localPath": "/assets/fonts/poppins_9.woff2",
+      "bytes": 39084
+    },
+    {
+      "localPath": "/assets/fonts/sourcecodepro_15.woff2",
+      "bytes": 6796
+    },
+    {
+      "localPath": "/assets/fonts/sourcecodepro_16.woff2",
+      "bytes": 4520
+    },
+    {
+      "localPath": "/assets/fonts/sourcecodepro_17.woff2",
+      "bytes": 1868
+    },
+    {
+      "localPath": "/assets/fonts/sourcecodepro_18.woff2",
+      "bytes": 4704
+    },
+    {
+      "localPath": "/assets/fonts/sourcecodepro_19.woff2",
+      "bytes": 17640
+    },
+    {
+      "localPath": "/assets/fonts/sourcecodepro_20.woff2",
+      "bytes": 11628
+    },
+    {
+      "localPath": "/assets/fonts/sourcecodepro_21.woff2",
+      "bytes": 5532
+    }
+  ]
+}

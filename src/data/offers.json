@@ -1,0 +1,42 @@
+[
+  {
+    "offer_id": "o1",
+    "tag": "20% OFF",
+    "title": "Flavour That Saves!",
+    "description": "Enjoy 20% OFF on selected signature Starters and Hyderabadi Biryanis every Tuesday to Thursday.",
+    "validity": "Valid Tue–Thu · 12:00 PM – 10:30 PM",
+    "applicable": "Paneer Tikka, Chicken Tikka, Chicken Biryani, Veg Biryani",
+    "image": "/assets/offers/offer_flavour_banner.jpg",
+    "active": true
+  },
+  {
+    "offer_id": "o2",
+    "tag": "BUY 1 GET 1",
+    "title": "Afternoon Brews & Shakes BOGO",
+    "description": "Order any signature Cold Coffee or Alphonso Mango Shake and receive a second one on the house.",
+    "validity": "Valid Daily · 3:00 PM – 6:00 PM",
+    "applicable": "Cold Coffee, Mango Shake, Fresh Lime Soda",
+    "image": "/assets/dishes/veg/dish_cold_coffee.jpg",
+    "active": true
+  },
+  {
+    "offer_id": "o3",
+    "tag": "SEASONAL",
+    "title": "Winter Tandoor & Kebab Evenings",
+    "description": "Complimentary warm Gulab Jamun with every Tandoor Platter ordered after 7:30 PM.",
+    "validity": "Valid Until 31 Dec 2026",
+    "applicable": "Hara Bhara Kebab, Chicken Seekh Kebab, Paneer Tikka",
+    "image": "/assets/dishes/veg/dish_gulab_jamun.jpg",
+    "active": true
+  },
+  {
+    "offer_id": "o4",
+    "tag": "LIMITED TIME",
+    "title": "Family Sunday Feast Privilege",
+    "description": "Flat ₹300 off on dining bills above ₹1,500 when dining with family on Sundays.",
+    "validity": "Valid Sundays · All Day",
+    "applicable": "All Main Course, Breads & Rice",
+    "image": "/assets/hero/hero_indian_feast.jpg",
+    "active": true
+  }
+]

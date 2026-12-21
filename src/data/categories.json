@@ -1,0 +1,10 @@
+[
+  { "category_id": "all", "category_name": "All", "food_type": "both", "display_order": 0, "active": true },
+  { "category_id": "starters", "category_name": "Starters", "food_type": "both", "display_order": 1, "active": true },
+  { "category_id": "main-course", "category_name": "Main Course", "food_type": "both", "display_order": 2, "active": true },
+  { "category_id": "breads", "category_name": "Breads", "food_type": "veg", "display_order": 3, "active": true },
+  { "category_id": "rice-biryani", "category_name": "Rice & Biryani", "food_type": "both", "display_order": 4, "active": true },
+  { "category_id": "chinese", "category_name": "Chinese", "food_type": "both", "display_order": 5, "active": true },
+  { "category_id": "beverages", "category_name": "Beverages", "food_type": "veg", "display_order": 6, "active": true },
+  { "category_id": "desserts", "category_name": "Desserts", "food_type": "veg", "display_order": 7, "active": true }
+]
