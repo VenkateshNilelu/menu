@@ -47,11 +47,21 @@ function normalizeBrandRows(payload, fallbackBrand) {
   if (!Array.isArray(payload)) return { ...fallbackBrand, ...payload };
   if (payload.length === 0) return fallbackBrand;
 
-  // Supports either a key/value 2-column sheet or a single-row sheet
+  // Supports either a key/value 2-column sheet (including dot-keys like hero.title) or a single-row sheet
   if ('key' in payload[0] && 'value' in payload[0]) {
-    const mapped = { ...fallbackBrand };
+    const mapped = {
+      ...fallbackBrand,
+      hero: { ...(fallbackBrand.hero || {}) },
+      offer_banner: { ...(fallbackBrand.offer_banner || {}) },
+    };
     for (const row of payload) {
-      if (row.key) mapped[row.key] = row.value;
+      if (!row.key) continue;
+      if (row.key.includes('.')) {
+        const [group, field] = row.key.split('.', 2);
+        mapped[group] = { ...(mapped[group] || {}), [field]: row.value };
+      } else {
+        mapped[row.key] = row.value;
+      }
     }
     return mapped;
   }
