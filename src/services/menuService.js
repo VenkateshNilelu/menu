@@ -5,24 +5,24 @@ import nonVegMenuData from '../data/nonVegMenu.json';
 import combosData from '../data/combos.json';
 import offersData from '../data/offers.json';
 import galleryData from '../data/gallery.json';
-import { parseSheetPayload, resolveSheetFetchUrl } from './sheetParser';
+import { buildSheetTabUrl, parseSheetPayload, resolveSheetFetchUrl } from './sheetParser';
 
 const env = import.meta.env || {};
 
-const SHEET_TAB_URLS = {
+const SINGLE_SHEET_URL = (env.VITE_GOOGLE_SHEET_URL || env.VITE_SHEETS_ENDPOINT || '').trim();
+
+const OPTIONAL_TAB_OVERRIDES = {
   brand_settings: env.VITE_SHEET_BRAND_SETTINGS_URL || '',
   categories: env.VITE_SHEET_CATEGORIES_URL || '',
-  veg_menu: env.VITE_SHEET_VEG_MENU_URL || '',
-  nonveg_menu: env.VITE_SHEET_NONVEG_MENU_URL || '',
+  veg: env.VITE_SHEET_VEG_MENU_URL || '',
+  nonveg: env.VITE_SHEET_NONVEG_MENU_URL || '',
   combos: env.VITE_SHEET_COMBOS_URL || '',
   offers: env.VITE_SHEET_OFFERS_URL || '',
   gallery: env.VITE_SHEET_GALLERY_URL || '',
 };
 
-const SHEETS_ENDPOINT = env.VITE_SHEETS_ENDPOINT || '';
-
 export function hasSheetConfigFor(tabName) {
-  return Boolean(SHEET_TAB_URLS[tabName] || SHEETS_ENDPOINT);
+  return Boolean(OPTIONAL_TAB_OVERRIDES[tabName] || SINGLE_SHEET_URL);
 }
 
 function applyBrandEnvOverrides(baseBrand) {
@@ -69,12 +69,14 @@ function normalizeBrandRows(payload, fallbackBrand) {
 }
 
 async function fetchSheetTab(tabName, fallbackData) {
-  const directUrl = SHEET_TAB_URLS[tabName];
-  const rawUrl = directUrl || (SHEETS_ENDPOINT ? `${SHEETS_ENDPOINT}?tab=${encodeURIComponent(tabName)}` : '');
-  if (!rawUrl) return fallbackData;
+  const tabOverride = OPTIONAL_TAB_OVERRIDES[tabName];
+  const fetchUrl = tabOverride
+    ? resolveSheetFetchUrl(tabOverride)
+    : buildSheetTabUrl(SINGLE_SHEET_URL, tabName);
 
-  const url = resolveSheetFetchUrl(rawUrl);
-  const res = await fetch(url);
+  if (!fetchUrl) return fallbackData;
+
+  const res = await fetch(fetchUrl);
   if (!res.ok) {
     throw new Error(`Failed to fetch sheet tab "${tabName}": ${res.status}`);
   }
@@ -118,8 +120,8 @@ export async function getCategories() {
 
 export async function getMenuItems() {
   const [veg, nonVeg] = await Promise.all([
-    fetchSheetTab('veg_menu', vegMenuData),
-    fetchSheetTab('nonveg_menu', nonVegMenuData),
+    fetchSheetTab('veg', vegMenuData),
+    fetchSheetTab('nonveg', nonVegMenuData),
   ]);
   return [
     ...veg.map((d) => ({ ...d, food_type: d.food_type || 'veg' })),

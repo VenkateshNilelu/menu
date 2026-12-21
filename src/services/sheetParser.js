@@ -10,6 +10,30 @@ const NUMBER_FIELDS = new Set([
 const ARRAY_FIELDS = new Set(['images', 'items']);
 
 /**
+ * Extracts the Google Spreadsheet ID from any standard Google Sheets URL (or bare ID)
+ * and builds a direct CORS-friendly CSV URL for the requested tab name.
+ */
+export function buildSheetTabUrl(sheetUrlOrEndpoint, tabName) {
+  const raw = String(sheetUrlOrEndpoint || '').trim();
+  if (!raw) return '';
+
+  const match = raw.match(/docs\.google\.com\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+  if (match) {
+    const sheetId = match[1];
+    return `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}`;
+  }
+
+  // Fallback if a bare spreadsheet ID was passed
+  if (/^[a-zA-Z0-9_-]{25,}$/.test(raw) && !raw.includes('/')) {
+    return `https://docs.google.com/spreadsheets/d/${raw}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}`;
+  }
+
+  // Fallback for custom JSON/Apps Script endpoints
+  const sep = raw.includes('?') ? '&' : '?';
+  return `${raw}${sep}tab=${encodeURIComponent(tabName)}`;
+}
+
+/**
  * Converts a standard Google Sheets share/edit URL into a direct CSV export URL.
  * Published CSV links and Apps Script URLs are returned unchanged.
  */

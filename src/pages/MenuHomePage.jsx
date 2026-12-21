@@ -28,7 +28,7 @@ export default function MenuHomePage() {
   const { data: dishes, loading } = useMenuResource(
     () => defaultDishes,
     getMenuItems,
-    ['veg_menu', 'nonveg_menu']
+    ['veg', 'nonveg']
   );
 
   const [category, setCategory] = useState('all');
