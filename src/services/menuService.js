@@ -9,6 +9,7 @@ import { buildSheetTabUrl, parseSheetPayload } from './sheetParser';
 
 const env = import.meta.env || {};
 const GOOGLE_SHEET_URL = (env.VITE_GOOGLE_SHEET_URL || '').trim();
+const FALLBACK_DISH_IMAGE = '/assets/hero/hero_indian_feast.jpg';
 
 export const HAS_GOOGLE_SHEET = Boolean(GOOGLE_SHEET_URL);
 
@@ -53,7 +54,8 @@ function normalizeBrandRows(rows, fallbackBrand) {
 
 async function fetchSheetTab(tabName, fallbackData) {
   if (!GOOGLE_SHEET_URL) return fallbackData;
-  const res = await fetch(buildSheetTabUrl(GOOGLE_SHEET_URL, tabName));
+  const url = `${buildSheetTabUrl(GOOGLE_SHEET_URL, tabName)}&_t=${Date.now()}`;
+  const res = await fetch(url, { cache: 'no-store' });
   if (!res.ok) throw new Error(`Failed to fetch sheet tab "${tabName}": ${res.status}`);
   return parseSheetPayload(await res.text());
 }
@@ -74,7 +76,9 @@ export async function getBrandSettings() {
 
 export async function getCategories() {
   const rows = await fetchSheetTab('categories', categoriesData);
-  return rows.filter((c) => c.active !== false).sort((a, b) => a.display_order - b.display_order);
+  return rows
+    .filter((c) => c.category_id && c.category_name && c.active !== false)
+    .sort((a, b) => a.display_order - b.display_order);
 }
 
 export async function getMenuItems() {
@@ -83,20 +87,32 @@ export async function getMenuItems() {
     fetchSheetTab('nonveg', nonVegMenuData),
   ]);
   return [
-    ...veg.map((d) => ({ ...d, food_type: d.food_type || 'veg' })),
-    ...nonVeg.map((d) => ({ ...d, food_type: d.food_type || 'nonveg' })),
+    ...veg.filter((d) => d.dish_name).map((d, i) => ({
+      ...d,
+      item_id: d.item_id || `veg-${i}`,
+      food_type: d.food_type || 'veg',
+      images: d.images?.length ? d.images : [FALLBACK_DISH_IMAGE],
+    })),
+    ...nonVeg.filter((d) => d.dish_name).map((d, i) => ({
+      ...d,
+      item_id: d.item_id || `nonveg-${i}`,
+      food_type: d.food_type || 'nonveg',
+      images: d.images?.length ? d.images : [FALLBACK_DISH_IMAGE],
+    })),
   ];
 }
 
 export async function getCombos() {
-  return fetchSheetTab('combos', combosData);
+  const rows = await fetchSheetTab('combos', combosData);
+  return rows.filter((c) => c.combo_name);
 }
 
 export async function getOffers() {
   const rows = await fetchSheetTab('offers', offersData);
-  return rows.filter((o) => o.active !== false);
+  return rows.filter((o) => o.title && o.active !== false);
 }
 
 export async function getGallery() {
-  return fetchSheetTab('gallery', galleryData);
+  const rows = await fetchSheetTab('gallery', galleryData);
+  return rows.filter((g) => g.title && g.image_url);
 }

@@ -26,8 +26,13 @@ export default function MenuHomePage({ brand }) {
   const [under250Only, setUnder250Only] = useState(false);
   const [sort, setSort] = useState('default');
   const [skeletonPreview, setSkeletonPreview] = useState(false);
-  const [modalDish, setModalDish] = useState(null);
+  const [modalDishId, setModalDishId] = useState(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
+
+  const modalDish = useMemo(
+    () => (modalDishId ? dishes.find((d) => d.item_id === modalDishId) || null : null),
+    [dishes, modalDishId]
+  );
 
   useEffect(() => {
     document.title = 'THE FOOD JUNCTION — Digital Menu | Restaurant Menu Pro';
@@ -462,7 +467,7 @@ export default function MenuHomePage({ brand }) {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 items-stretch">
                       {catDishes.map((dish) => (
-                        <DishCard key={dish.item_id} dish={dish} onSelect={setModalDish} />
+                        <DishCard key={dish.item_id} dish={dish} onSelect={(d) => setModalDishId(d.item_id)} />
                       ))}
                     </div>
                   </section>
@@ -477,7 +482,7 @@ export default function MenuHomePage({ brand }) {
         dish={modalDish}
         categories={categories}
         phoneHref={brand.phone_href}
-        onClose={() => setModalDish(null)}
+        onClose={() => setModalDishId(null)}
       />
 
       <Footer brand={brand} variant="home" />

@@ -7,7 +7,10 @@ import { defaultCombos, getCombos } from '../services/menuService';
 
 export default function CombosPage({ brand }) {
   const { data: combos, loading } = useMenuResource(defaultCombos, getCombos);
-  const [selectedCombo, setSelectedCombo] = useState(null);
+  const [selectedComboId, setSelectedComboId] = useState(null);
+  const selectedCombo = selectedComboId
+    ? combos.find((c) => c.combo_id === selectedComboId) || null
+    : null;
 
   useEffect(() => {
     document.title = 'Combos & Special Menus — THE FOOD JUNCTION';
@@ -46,7 +49,7 @@ export default function CombosPage({ brand }) {
               return (
                 <article
                   key={c.combo_id}
-                  onClick={() => setSelectedCombo(c)}
+                  onClick={() => setSelectedComboId(c.combo_id)}
                   className="group cursor-pointer bg-light-surface-container-lowest rounded-md border border-light-outline-variant/60 shadow-sm hover:shadow-md transition-transform duration-state-change hover:-translate-y-0.5 overflow-hidden flex flex-col justify-between"
                 >
                   <div>
@@ -79,7 +82,7 @@ export default function CombosPage({ brand }) {
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
-                        setSelectedCombo(c);
+                        setSelectedComboId(c.combo_id);
                       }}
                       className="px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md"
                     >
@@ -94,7 +97,7 @@ export default function CombosPage({ brand }) {
         </section>
       </main>
 
-      <ComboModal combo={selectedCombo} onClose={() => setSelectedCombo(null)} />
+      <ComboModal combo={selectedCombo} onClose={() => setSelectedComboId(null)} />
 
       <Footer brand={brand} variant="compact" />
     </>
