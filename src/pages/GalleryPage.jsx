@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Footer from '../components/Footer';
 import LightboxModal from '../components/LightboxModal';
+import { GallerySkeletonGrid } from '../components/Skeletons';
 import { defaultBrand, defaultGallery, useMenuResource } from '../hooks/useMenuData';
 import { getBrandSettings, getGallery } from '../services/menuService';
 
@@ -12,8 +13,8 @@ const GALLERY_FILTERS = [
 ];
 
 export default function GalleryPage() {
-  const { data: brand } = useMenuResource(() => defaultBrand, getBrandSettings);
-  const { data: gallery } = useMenuResource(() => defaultGallery, getGallery);
+  const { data: brand } = useMenuResource(() => defaultBrand, getBrandSettings, 'brand_settings');
+  const { data: gallery, loading } = useMenuResource(() => defaultGallery, getGallery, 'gallery');
   const [activeFilter, setActiveFilter] = useState('all');
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
@@ -70,7 +71,10 @@ export default function GalleryPage() {
         </section>
 
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-          <div id="gallery-grid" className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+          {loading ? (
+            <GallerySkeletonGrid count={8} />
+          ) : (
+            <div id="gallery-grid" className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
             {visibleItems.map((g, idx) => (
               <button
                 key={g.image_id}
@@ -93,7 +97,8 @@ export default function GalleryPage() {
                 </div>
               </button>
             ))}
-          </div>
+            </div>
+          )}
         </section>
       </main>
 

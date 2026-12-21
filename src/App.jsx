@@ -22,7 +22,7 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  const { data: brand } = useMenuResource(() => defaultBrand, getBrandSettings);
+  const { data: brand } = useMenuResource(() => defaultBrand, getBrandSettings, 'brand_settings');
 
   return (
     <BrowserRouter>

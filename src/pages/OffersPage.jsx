@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer';
+import { OfferSkeletonGrid } from '../components/Skeletons';
 import { defaultBrand, defaultOffers, useMenuResource } from '../hooks/useMenuData';
 import { getBrandSettings, getOffers } from '../services/menuService';
 
 export default function OffersPage() {
-  const { data: brand } = useMenuResource(() => defaultBrand, getBrandSettings);
-  const { data: offers } = useMenuResource(() => defaultOffers, getOffers);
+  const { data: brand } = useMenuResource(() => defaultBrand, getBrandSettings, 'brand_settings');
+  const { data: offers, loading } = useMenuResource(() => defaultOffers, getOffers, 'offers');
   const [emptyShown, setEmptyShown] = useState(false);
 
   useEffect(() => {
@@ -42,7 +43,9 @@ export default function OffersPage() {
         </section>
 
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-          {!showEmpty ? (
+          {loading ? (
+            <OfferSkeletonGrid count={4} />
+          ) : !showEmpty ? (
             <div id="offers-list" className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {offers.map((o) => (
                 <article

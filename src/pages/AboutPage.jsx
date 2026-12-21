@@ -5,7 +5,7 @@ import { defaultBrand, useMenuResource } from '../hooks/useMenuData';
 import { getBrandSettings } from '../services/menuService';
 
 export default function AboutPage() {
-  const { data: brand } = useMenuResource(() => defaultBrand, getBrandSettings);
+  const { data: brand } = useMenuResource(() => defaultBrand, getBrandSettings, 'brand_settings');
 
   useEffect(() => {
     document.title = 'About Us — THE FOOD JUNCTION';

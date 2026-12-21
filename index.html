@@ -6,9 +6,69 @@
   <title>THE FOOD JUNCTION — Digital Menu | Restaurant Menu Pro</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23761B25' stroke='%23C9A45C' stroke-width='4'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='serif' font-weight='700' font-size='26' fill='%23FFFFFF'%3EFJ%3C/text%3E%3C/svg%3E" />
   <link href="/assets/fonts/fonts.css" rel="stylesheet" />
+  <style>
+    .pre-skel-shimmer {
+      background: linear-gradient(90deg, #EDE4D7 25%, #F4ECE0 50%, #EDE4D7 75%);
+      background-size: 200% 100%;
+      animation: pre-shimmer 1.4s infinite linear;
+    }
+    @keyframes pre-shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+  </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
-  <div id="root"></div>
+  <div id="root">
+    <!-- Initial pre-hydration skeleton shown before JS bundle mounts -->
+    <div style="min-height:100vh;background:#FFF8EE;font-family:system-ui,sans-serif;" aria-busy="true" aria-label="Loading The Food Junction Menu">
+      <div style="background:#FFFBF5;border-bottom:1px solid rgba(220,192,191,0.45);padding:24px 16px;display:flex;flex-direction:column;align-items:center;gap:12px;">
+        <div class="pre-skel-shimmer" style="width:72px;height:72px;border-radius:9999px;"></div>
+        <div class="pre-skel-shimmer" style="width:240px;height:28px;border-radius:8px;"></div>
+        <div class="pre-skel-shimmer" style="width:160px;height:16px;border-radius:8px;"></div>
+        <div style="display:flex;gap:10px;margin-top:4px;">
+          <div class="pre-skel-shimmer" style="width:36px;height:36px;border-radius:9999px;"></div>
+          <div class="pre-skel-shimmer" style="width:36px;height:36px;border-radius:9999px;"></div>
+          <div class="pre-skel-shimmer" style="width:36px;height:36px;border-radius:9999px;"></div>
+          <div class="pre-skel-shimmer" style="width:36px;height:36px;border-radius:9999px;"></div>
+          <div class="pre-skel-shimmer" style="width:36px;height:36px;border-radius:9999px;"></div>
+          <div class="pre-skel-shimmer" style="width:36px;height:36px;border-radius:9999px;"></div>
+        </div>
+      </div>
+      <div style="max-width:1280px;margin:0 auto;padding:16px;">
+        <div class="pre-skel-shimmer" style="height:220px;border-radius:24px;margin-bottom:16px;"></div>
+        <div style="display:flex;gap:8px;margin-bottom:16px;overflow:hidden;">
+          <div class="pre-skel-shimmer" style="width:64px;height:36px;border-radius:9999px;"></div>
+          <div class="pre-skel-shimmer" style="width:96px;height:36px;border-radius:9999px;"></div>
+          <div class="pre-skel-shimmer" style="width:112px;height:36px;border-radius:9999px;"></div>
+          <div class="pre-skel-shimmer" style="width:88px;height:36px;border-radius:9999px;"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;">
+          <div style="background:#FFFFFF;border:1px solid rgba(220,192,191,0.5);border-radius:16px;overflow:hidden;">
+            <div class="pre-skel-shimmer" style="height:176px;"></div>
+            <div style="padding:16px;display:flex;flex-direction:column;gap:8px;">
+              <div class="pre-skel-shimmer" style="height:18px;width:65%;border-radius:6px;"></div>
+              <div class="pre-skel-shimmer" style="height:14px;width:100%;border-radius:6px;"></div>
+            </div>
+          </div>
+          <div style="background:#FFFFFF;border:1px solid rgba(220,192,191,0.5);border-radius:16px;overflow:hidden;">
+            <div class="pre-skel-shimmer" style="height:176px;"></div>
+            <div style="padding:16px;display:flex;flex-direction:column;gap:8px;">
+              <div class="pre-skel-shimmer" style="height:18px;width:60%;border-radius:6px;"></div>
+              <div class="pre-skel-shimmer" style="height:14px;width:95%;border-radius:6px;"></div>
+            </div>
+          </div>
+          <div style="background:#FFFFFF;border:1px solid rgba(220,192,191,0.5);border-radius:16px;overflow:hidden;">
+            <div class="pre-skel-shimmer" style="height:176px;"></div>
+            <div style="padding:16px;display:flex;flex-direction:column;gap:8px;">
+              <div class="pre-skel-shimmer" style="height:18px;width:70%;border-radius:6px;"></div>
+              <div className="pre-skel-shimmer" style="height:14px;width:90%;border-radius:6px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

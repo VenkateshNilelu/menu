@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import ComboModal from '../components/ComboModal';
 import Footer from '../components/Footer';
+import { ComboSkeletonGrid } from '../components/Skeletons';
 import { defaultBrand, defaultCombos, useMenuResource } from '../hooks/useMenuData';
 import { getBrandSettings, getCombos } from '../services/menuService';
 
 export default function CombosPage() {
-  const { data: brand } = useMenuResource(() => defaultBrand, getBrandSettings);
-  const { data: combos } = useMenuResource(() => defaultCombos, getCombos);
+  const { data: brand } = useMenuResource(() => defaultBrand, getBrandSettings, 'brand_settings');
+  const { data: combos, loading } = useMenuResource(() => defaultCombos, getCombos, 'combos');
   const [selectedCombo, setSelectedCombo] = useState(null);
 
   useEffect(() => {
@@ -37,7 +38,10 @@ export default function CombosPage() {
         </section>
 
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-          <div id="combos-grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+          {loading ? (
+            <ComboSkeletonGrid count={6} />
+          ) : (
+            <div id="combos-grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
             {combos.map((c) => {
               const savings = c.original_price - c.price;
               return (
@@ -86,7 +90,8 @@ export default function CombosPage() {
                 </article>
               );
             })}
-          </div>
+            </div>
+          )}
         </section>
       </main>
 

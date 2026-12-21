@@ -4,6 +4,7 @@ import BrandHeader from '../components/BrandHeader';
 import DishCard from '../components/DishCard';
 import DishModal from '../components/DishModal';
 import Footer from '../components/Footer';
+import { CategoryTabsSkeleton, DishSkeletonGrid } from '../components/Skeletons';
 import {
   defaultBrand,
   defaultCategories,
@@ -18,9 +19,17 @@ import {
 
 export default function MenuHomePage() {
   const { hash } = useLocation();
-  const { data: brand } = useMenuResource(() => defaultBrand, getBrandSettings);
-  const { data: categories } = useMenuResource(() => defaultCategories, getCategories);
-  const { data: dishes, loading } = useMenuResource(() => defaultDishes, getMenuItems);
+  const { data: brand } = useMenuResource(() => defaultBrand, getBrandSettings, 'brand_settings');
+  const { data: categories, loading: categoriesLoading } = useMenuResource(
+    () => defaultCategories,
+    getCategories,
+    'categories'
+  );
+  const { data: dishes, loading } = useMenuResource(
+    () => defaultDishes,
+    getMenuItems,
+    ['veg_menu', 'nonveg_menu']
+  );
 
   const [category, setCategory] = useState('all');
   const [diet, setDiet] = useState('all');
@@ -165,32 +174,36 @@ export default function MenuHomePage() {
           className="sticky top-0 md:top-16 z-20 bg-light-surface/95 border-b border-light-outline-variant/50 shadow-sm mt-3"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
-            <div
-              id="category-tabs"
-              role="tablist"
-              aria-label="Menu Categories"
-              className="flex items-center gap-2 overflow-x-auto no-scrollbar"
-            >
-              {categories.map((cat) => {
-                const active = category === cat.category_id;
-                return (
-                  <button
-                    key={cat.category_id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setCategory(cat.category_id)}
-                    className={`px-4 py-2 rounded-full whitespace-nowrap font-label text-label-md sm:text-label-lg transition-colors duration-state-change ${
-                      active
-                        ? 'bg-light-primary text-light-on-primary shadow-sm'
-                        : 'bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high'
-                    }`}
-                  >
-                    {cat.category_name}
-                  </button>
-                );
-              })}
-            </div>
+            {categoriesLoading || skeletonPreview ? (
+              <CategoryTabsSkeleton />
+            ) : (
+              <div
+                id="category-tabs"
+                role="tablist"
+                aria-label="Menu Categories"
+                className="flex items-center gap-2 overflow-x-auto no-scrollbar"
+              >
+                {categories.map((cat) => {
+                  const active = category === cat.category_id;
+                  return (
+                    <button
+                      key={cat.category_id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setCategory(cat.category_id)}
+                      className={`px-4 py-2 rounded-full whitespace-nowrap font-label text-label-md sm:text-label-lg transition-colors duration-state-change ${
+                        active
+                          ? 'bg-light-primary text-light-on-primary shadow-sm'
+                          : 'bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high'
+                      }`}
+                    >
+                      {cat.category_name}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
 
@@ -410,27 +423,7 @@ export default function MenuHomePage() {
           </section>
 
           {/* Loading Skeletons State */}
-          {isLoading && (
-            <section
-              id="loading-skeletons"
-              aria-label="Loading menu items"
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
-            >
-              {[0, 1, 2].map((idx) => (
-                <div
-                  key={idx}
-                  className={`${
-                    idx === 2 ? 'hidden lg:flex' : 'flex'
-                  } bg-light-surface-container-lowest rounded-md border border-light-outline-variant/40 overflow-hidden animate-pulse p-4 flex-col gap-3`}
-                >
-                  <div className="h-44 bg-light-surface-container-high rounded-sm" />
-                  <div className="h-5 w-2/3 bg-light-surface-container-high rounded-sm" />
-                  <div className="h-4 w-full bg-light-surface-container rounded-sm" />
-                  <div className="h-8 w-1/2 bg-light-surface-container-high rounded-full mt-2" />
-                </div>
-              ))}
-            </section>
-          )}
+          {isLoading && <DishSkeletonGrid count={4} />}
 
           {/* Empty Search Results State */}
           {!isLoading && filteredDishes.length === 0 && (

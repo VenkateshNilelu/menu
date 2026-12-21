@@ -9,32 +9,22 @@ import {
   hasSheetConfigFor,
 } from '../services/menuService';
 
-const SHEET_TABS = [
-  'brand_settings',
-  'categories',
-  'veg_menu',
-  'nonveg_menu',
-  'combos',
-  'offers',
-  'gallery',
-];
-
-function hasAnySheetConfigured() {
-  return SHEET_TABS.some((tab) => hasSheetConfigFor(tab));
-}
-
 /**
  * Loads a slice of menu data with optional async Google Sheets refresh.
- * Initializes synchronously from bundled JSON so first render has no layout shift,
- * then resolves remote updates when Google Sheet URLs or VITE_SHEETS_ENDPOINT are set in .env.
+ * Starts in loading=true when remote Google Sheet URLs are configured for the tab(s)
+ * so pages display their loading skeletons cleanly until live data arrives (falling
+ * back to bundled JSON if a remote request fails).
  */
-export function useMenuResource(syncGetter, asyncGetter) {
+export function useMenuResource(syncGetter, asyncGetter, tabNames = []) {
+  const tabs = Array.isArray(tabNames) ? tabNames : [tabNames];
+  const hasRemote = tabs.some((tab) => hasSheetConfigFor(tab));
+
   const [data, setData] = useState(() => syncGetter());
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(() => hasRemote);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    if (!hasAnySheetConfigured()) return;
+    if (!hasRemote) return;
     let active = true;
     setLoading(true);
     asyncGetter()
@@ -53,7 +43,7 @@ export function useMenuResource(syncGetter, asyncGetter) {
     return () => {
       active = false;
     };
-  }, [asyncGetter]);
+  }, [asyncGetter, hasRemote]);
 
   return { data, loading, error };
 }
