@@ -1,10 +1,7 @@
 import { useEffect } from 'react';
 import Footer from '../components/Footer';
-import { defaultBrand, useMenuResource } from '../hooks/useMenuData';
-import { getBrandSettings } from '../services/menuService';
 
-export default function ContactPage() {
-  const { data: brand } = useMenuResource(() => defaultBrand, getBrandSettings, 'brand_settings');
+export default function ContactPage({ brand }) {
 
   useEffect(() => {
     document.title = 'Contact & Location — THE FOOD JUNCTION';

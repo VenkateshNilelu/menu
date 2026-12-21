@@ -4,32 +4,19 @@ import BrandHeader from '../components/BrandHeader';
 import DishCard from '../components/DishCard';
 import DishModal from '../components/DishModal';
 import Footer from '../components/Footer';
-import { CategoryTabsSkeleton, DishSkeletonGrid } from '../components/Skeletons';
+import { CardSkeletonGrid, CategoryTabsSkeleton } from '../components/Skeletons';
+import { useMenuResource } from '../hooks/useMenuData';
 import {
-  defaultBrand,
   defaultCategories,
   defaultDishes,
-  useMenuResource,
-} from '../hooks/useMenuData';
-import {
-  getBrandSettings,
   getCategories,
   getMenuItems,
 } from '../services/menuService';
 
-export default function MenuHomePage() {
+export default function MenuHomePage({ brand }) {
   const { hash } = useLocation();
-  const { data: brand } = useMenuResource(() => defaultBrand, getBrandSettings, 'brand_settings');
-  const { data: categories, loading: categoriesLoading } = useMenuResource(
-    () => defaultCategories,
-    getCategories,
-    'categories'
-  );
-  const { data: dishes, loading } = useMenuResource(
-    () => defaultDishes,
-    getMenuItems,
-    ['veg', 'nonveg']
-  );
+  const { data: categories, loading: categoriesLoading } = useMenuResource(defaultCategories, getCategories);
+  const { data: dishes, loading } = useMenuResource(defaultDishes, getMenuItems);
 
   const [category, setCategory] = useState('all');
   const [diet, setDiet] = useState('all');
@@ -423,7 +410,7 @@ export default function MenuHomePage() {
           </section>
 
           {/* Loading Skeletons State */}
-          {isLoading && <DishSkeletonGrid count={4} />}
+          {isLoading && <CardSkeletonGrid variant="dish" />}
 
           {/* Empty Search Results State */}
           {!isLoading && filteredDishes.length === 0 && (

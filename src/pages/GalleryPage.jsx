@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import Footer from '../components/Footer';
 import LightboxModal from '../components/LightboxModal';
-import { GallerySkeletonGrid } from '../components/Skeletons';
-import { defaultBrand, defaultGallery, useMenuResource } from '../hooks/useMenuData';
-import { getBrandSettings, getGallery } from '../services/menuService';
+import { CardSkeletonGrid } from '../components/Skeletons';
+import { useMenuResource } from '../hooks/useMenuData';
+import { defaultGallery, getGallery } from '../services/menuService';
 
 const GALLERY_FILTERS = [
   { id: 'all', label: 'All' },
@@ -12,9 +12,8 @@ const GALLERY_FILTERS = [
   { id: 'Kitchen', label: 'Kitchen' },
 ];
 
-export default function GalleryPage() {
-  const { data: brand } = useMenuResource(() => defaultBrand, getBrandSettings, 'brand_settings');
-  const { data: gallery, loading } = useMenuResource(() => defaultGallery, getGallery, 'gallery');
+export default function GalleryPage({ brand }) {
+  const { data: gallery, loading } = useMenuResource(defaultGallery, getGallery);
   const [activeFilter, setActiveFilter] = useState('all');
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
@@ -72,7 +71,7 @@ export default function GalleryPage() {
 
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
           {loading ? (
-            <GallerySkeletonGrid count={8} />
+            <CardSkeletonGrid variant="gallery" />
           ) : (
             <div id="gallery-grid" className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
             {visibleItems.map((g, idx) => (

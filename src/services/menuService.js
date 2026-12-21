@@ -5,25 +5,12 @@ import nonVegMenuData from '../data/nonVegMenu.json';
 import combosData from '../data/combos.json';
 import offersData from '../data/offers.json';
 import galleryData from '../data/gallery.json';
-import { buildSheetTabUrl, parseSheetPayload, resolveSheetFetchUrl } from './sheetParser';
+import { buildSheetTabUrl, parseSheetPayload } from './sheetParser';
 
 const env = import.meta.env || {};
+const GOOGLE_SHEET_URL = (env.VITE_GOOGLE_SHEET_URL || '').trim();
 
-const SINGLE_SHEET_URL = (env.VITE_GOOGLE_SHEET_URL || env.VITE_SHEETS_ENDPOINT || '').trim();
-
-const OPTIONAL_TAB_OVERRIDES = {
-  brand_settings: env.VITE_SHEET_BRAND_SETTINGS_URL || '',
-  categories: env.VITE_SHEET_CATEGORIES_URL || '',
-  veg: env.VITE_SHEET_VEG_MENU_URL || '',
-  nonveg: env.VITE_SHEET_NONVEG_MENU_URL || '',
-  combos: env.VITE_SHEET_COMBOS_URL || '',
-  offers: env.VITE_SHEET_OFFERS_URL || '',
-  gallery: env.VITE_SHEET_GALLERY_URL || '',
-};
-
-export function hasSheetConfigFor(tabName) {
-  return Boolean(OPTIONAL_TAB_OVERRIDES[tabName] || SINGLE_SHEET_URL);
-}
+export const HAS_GOOGLE_SHEET = Boolean(GOOGLE_SHEET_URL);
 
 function applyBrandEnvOverrides(baseBrand) {
   const phone = (env.VITE_RESTAURANT_PHONE || '').trim();
@@ -42,19 +29,15 @@ function applyBrandEnvOverrides(baseBrand) {
   };
 }
 
-function normalizeBrandRows(payload, fallbackBrand) {
-  if (!payload) return fallbackBrand;
-  if (!Array.isArray(payload)) return { ...fallbackBrand, ...payload };
-  if (payload.length === 0) return fallbackBrand;
-
-  // Supports either a key/value 2-column sheet (including dot-keys like hero.title) or a single-row sheet
-  if ('key' in payload[0] && 'value' in payload[0]) {
+function normalizeBrandRows(rows, fallbackBrand) {
+  if (!rows.length) return fallbackBrand;
+  if ('key' in rows[0] && 'value' in rows[0]) {
     const mapped = {
       ...fallbackBrand,
       hero: { ...(fallbackBrand.hero || {}) },
       offer_banner: { ...(fallbackBrand.offer_banner || {}) },
     };
-    for (const row of payload) {
+    for (const row of rows) {
       if (!row.key) continue;
       if (row.key.includes('.')) {
         const [group, field] = row.key.split('.', 2);
@@ -65,52 +48,28 @@ function normalizeBrandRows(payload, fallbackBrand) {
     }
     return mapped;
   }
-  return { ...fallbackBrand, ...payload[0] };
+  return { ...fallbackBrand, ...rows[0] };
 }
 
 async function fetchSheetTab(tabName, fallbackData) {
-  const tabOverride = OPTIONAL_TAB_OVERRIDES[tabName];
-  const fetchUrl = tabOverride
-    ? resolveSheetFetchUrl(tabOverride)
-    : buildSheetTabUrl(SINGLE_SHEET_URL, tabName);
-
-  if (!fetchUrl) return fallbackData;
-
-  const res = await fetch(fetchUrl);
-  if (!res.ok) {
-    throw new Error(`Failed to fetch sheet tab "${tabName}": ${res.status}`);
-  }
-  const text = await res.text();
-  return parseSheetPayload(text, res.headers.get('content-type') || '');
+  if (!GOOGLE_SHEET_URL) return fallbackData;
+  const res = await fetch(buildSheetTabUrl(GOOGLE_SHEET_URL, tabName));
+  if (!res.ok) throw new Error(`Failed to fetch sheet tab "${tabName}": ${res.status}`);
+  return parseSheetPayload(await res.text());
 }
 
-export function getBrandSettingsSync() {
-  return applyBrandEnvOverrides(brandSettingsData);
-}
-
-export function getCategoriesSync() {
-  return categoriesData.filter((c) => c.active !== false).sort((a, b) => a.display_order - b.display_order);
-}
-
-export function getMenuItemsSync() {
-  return [...vegMenuData, ...nonVegMenuData];
-}
-
-export function getCombosSync() {
-  return combosData;
-}
-
-export function getOffersSync() {
-  return offersData.filter((o) => o.active !== false);
-}
-
-export function getGallerySync() {
-  return galleryData;
-}
+export const defaultBrand = applyBrandEnvOverrides(brandSettingsData);
+export const defaultCategories = categoriesData
+  .filter((c) => c.active !== false)
+  .sort((a, b) => a.display_order - b.display_order);
+export const defaultDishes = [...vegMenuData, ...nonVegMenuData];
+export const defaultCombos = combosData;
+export const defaultOffers = offersData.filter((o) => o.active !== false);
+export const defaultGallery = galleryData;
 
 export async function getBrandSettings() {
-  const payload = await fetchSheetTab('brand_settings', brandSettingsData);
-  return applyBrandEnvOverrides(normalizeBrandRows(payload, brandSettingsData));
+  const rows = await fetchSheetTab('brand_settings', []);
+  return applyBrandEnvOverrides(normalizeBrandRows(rows, brandSettingsData));
 }
 
 export async function getCategories() {
@@ -140,16 +99,4 @@ export async function getOffers() {
 
 export async function getGallery() {
   return fetchSheetTab('gallery', galleryData);
-}
-
-export async function getAllMenuData() {
-  const [brand, categories, dishes, combos, offers, gallery] = await Promise.all([
-    getBrandSettings(),
-    getCategories(),
-    getMenuItems(),
-    getCombos(),
-    getOffers(),
-    getGallery(),
-  ]);
-  return { brand, categories, dishes, combos, offers, gallery };
 }

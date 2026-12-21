@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
 import ComboModal from '../components/ComboModal';
 import Footer from '../components/Footer';
-import { ComboSkeletonGrid } from '../components/Skeletons';
-import { defaultBrand, defaultCombos, useMenuResource } from '../hooks/useMenuData';
-import { getBrandSettings, getCombos } from '../services/menuService';
+import { CardSkeletonGrid } from '../components/Skeletons';
+import { useMenuResource } from '../hooks/useMenuData';
+import { defaultCombos, getCombos } from '../services/menuService';
 
-export default function CombosPage() {
-  const { data: brand } = useMenuResource(() => defaultBrand, getBrandSettings, 'brand_settings');
-  const { data: combos, loading } = useMenuResource(() => defaultCombos, getCombos, 'combos');
+export default function CombosPage({ brand }) {
+  const { data: combos, loading } = useMenuResource(defaultCombos, getCombos);
   const [selectedCombo, setSelectedCombo] = useState(null);
 
   useEffect(() => {
@@ -39,7 +38,7 @@ export default function CombosPage() {
 
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
           {loading ? (
-            <ComboSkeletonGrid count={6} />
+            <CardSkeletonGrid variant="combo" />
           ) : (
             <div id="combos-grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
             {combos.map((c) => {
